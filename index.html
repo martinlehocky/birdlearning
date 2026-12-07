@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f5d34">
+  <title>Vögel lernen</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐦</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="brand"><span aria-hidden="true">🐦</span> Vögel lernen</h1>
+      <div class="set-switch" role="radiogroup" aria-label="Welche Vögel lernen?">
+        <button type="button" role="radio" data-set="all">Alle <span class="count" id="count-all"></span></button>
+        <button type="button" role="radio" data-set="marked">✓ Markiert <span class="count" id="count-marked"></span></button>
+      </div>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="Bereiche">
+    <button type="button" data-view="gallery"><span class="ico" aria-hidden="true">▦</span><span>Galerie</span></button>
+    <button type="button" data-view="cards"><span class="ico" aria-hidden="true">⧉</span><span>Karten</span></button>
+    <button type="button" data-view="quiz"><span class="ico" aria-hidden="true">?</span><span>Quiz</span></button>
+    <button type="button" data-view="progress"><span class="ico" aria-hidden="true">▮</span><span>Fortschritt</span></button>
+  </nav>
+
+  <main id="app" tabindex="-1"></main>
+
+  <dialog id="detail" aria-labelledby="detail-title"></dialog>
+
+  <footer class="foot">
+    Abbildungen aus dem Bestimmungsfaltblatt des Bayerischen Staatsministeriums für Umwelt und Verbraucherschutz. Nur zum privaten Lernen.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
