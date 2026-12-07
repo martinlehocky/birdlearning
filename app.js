@@ -58,6 +58,19 @@
     setTimeout(() => t.remove(), 1800);
   }
 
+  // Bestätigung ohne confirm(): erster Tipp fragt nach, zweiter führt aus
+  function confirmTap(btn, askLabel, fn) {
+    const orig = btn.textContent; let armed = false, timer;
+    btn.addEventListener("click", () => {
+      if (!armed) {
+        armed = true; btn.textContent = askLabel;
+        timer = setTimeout(() => { armed = false; btn.textContent = orig; }, 3000);
+        return;
+      }
+      clearTimeout(timer); fn();
+    });
+  }
+
   // Gewichtete Auswahl: schwache Vögel kommen öfter dran
   function pickWeighted(list, avoid = []) {
     const cand = list.filter(b => !avoid.includes(b.id));
@@ -383,7 +396,11 @@
         <div style="height:12px"></div>`;
     }
     app.innerHTML = `<div class="quiz">${head}<div class="card qcard">${body}<div id="fb"></div></div></div>`;
-    $("#quit").addEventListener("click", () => { if (quizState.i === 0 || confirm("Quiz beenden?")) { quizState.qs = quizState.qs.slice(0, quizState.i + (quizState.answered ? 1 : 0)); quizState.i = quizState.qs.length; renderQuiz(); } });
+    confirmTap($("#quit"), "Wirklich beenden?", () => {
+      const done = quizState.i + (quizState.answered ? 1 : 0);
+      if (done === 0) { quizState = null; renderQuiz(); return; }
+      quizState.qs = quizState.qs.slice(0, done); quizState.i = done; renderQuiz();
+    });
     quizState.answered = false;
 
     if (q.type === "img2name" || q.type === "name2img") {
@@ -514,8 +531,8 @@
       </div>`;
     $$(".prow").forEach(r => r.addEventListener("click", () => openDetail(r.dataset.id, sorted.map(b => b.id))));
     $("#practice-weak").addEventListener("click", () => go("cards"));
-    $("#reset").addEventListener("click", () => {
-      if (confirm("Wirklich den gesamten Lernfortschritt löschen?")) { S.stats = {}; S.history = []; save(); renderProgress(); toast("Fortschritt zurückgesetzt"); }
+    confirmTap($("#reset"), "Nochmal tippen zum Löschen", () => {
+      S.stats = {}; S.history = []; save(); renderProgress(); toast("Fortschritt zurückgesetzt");
     });
     $("#reset-marks").addEventListener("click", () => {
       S.marked = [...window.FLYER_MARKED]; save(); updateHeader(); renderProgress(); toast("Markierungen wiederhergestellt (11 Vögel)");
